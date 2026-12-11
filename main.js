@@ -89,7 +89,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // ==================== REVEAL AO ROLAR ====================
   const revealElements = document.querySelectorAll(
-    "[data-reveal], [data-reveal-right], [data-reveal-left]"
+    "[data-reveal], [data-reveal-right], [data-reveal-left]",
   );
 
   const observer = new IntersectionObserver(
@@ -101,7 +101,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
       });
     },
-    { threshold: 0.1, rootMargin: "0px 0px -50px 0px" }
+    { threshold: 0.1, rootMargin: "0px 0px -50px 0px" },
   );
 
   revealElements.forEach((el) => observer.observe(el));
@@ -143,14 +143,14 @@ document.addEventListener("DOMContentLoaded", () => {
     window.open(
       `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(texto)}`,
       "_blank",
-      "noopener"
+      "noopener",
     );
 
-    clinicFeedback.textContent = "Obrigado! Abrindo o WhatsApp para finalizar o envio.";
+    clinicFeedback.textContent =
+      "Obrigado! Abrindo o WhatsApp para finalizar o envio.";
     clinicFeedback.classList.remove("error");
     clinicForm.reset();
   });
-
 
   // ==================== ANO NO RODAPÉ ====================
   const year = document.getElementById("year");
